@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UNUR ILONGOH ASSOCIATION</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        line-height: 1.6;
+        color: #1f2933;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0.65)),
+          url("Erromango Island.png");
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-attachment: fixed;
+      }
+
+      header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 200px;
+        height: 100vh;
+        background: #0f4c5c;
+        color: white;
+        padding: 1rem;
+      }
+
+      nav {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        margin-top: 2rem;
+      }
+
+      nav a {
+        color: white;
+        font-weight: bold;
+        text-decoration: none;
+        padding: 0.5rem 0.75rem;
+        border-left: 3px solid transparent;
+      }
+
+      nav a:hover {
+        border-left-color: #ffffff;
+        text-decoration: underline;
+      }
+
+      nav a.active {
+        border-left-color: #ffffff;
+        background: rgba(255, 255, 255, 0.15);
+      }
+
+      main {
+        max-width: 900px;
+        margin-left: 240px;
+        padding: 1.5rem;
+      }
+
+      #home {
+        display: block;
+        min-height: auto;
+      }
+
+      .home-image {
+        width: 100%;
+        max-width: 900px;
+        height: 320px;
+        margin-top: 1.5rem;
+        object-fit: cover;
+        object-position: center 35%;
+        border-radius: 12px;
+        box-shadow: 0 12px 30px rgba(15, 76, 92, 0.22);
+      }
+
+      .home-gallery {
+        position: relative;
+        max-width: 900px;
+        margin-top: 1.5rem;
+      }
+
+      .home-gallery .home-image {
+        display: none;
+        margin-top: 0;
+      }
+
+      .home-gallery .home-image.active {
+        display: block;
+      }
+
+      .gallery-button {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 44px;
+        height: 44px;
+        border: none;
+        border-radius: 50%;
+        background: rgba(15, 76, 92, 0.85);
+        color: white;
+        font-size: 1.5rem;
+        cursor: pointer;
+      }
+
+      .gallery-button:hover {
+        background: #0f4c5c;
+      }
+
+      .gallery-button.prev {
+        left: 12px;
+      }
+
+      .gallery-button.next {
+        right: 12px;
+      }
+
+      .gallery-count {
+        position: absolute;
+        right: 12px;
+        bottom: 12px;
+        padding: 0.25rem 0.65rem;
+        border-radius: 999px;
+        background: rgba(15, 76, 92, 0.85);
+        color: white;
+        font-size: 0.85rem;
+      }
+
+      .gallery-caption {
+        display: none;
+        position: absolute;
+        left: 12px;
+        bottom: 12px;
+        padding: 0.4rem 0.8rem;
+        border-radius: 999px;
+        background: rgba(15, 76, 92, 0.85);
+        color: white;
+        font-size: 1.1rem;
+        font-weight: bold;
+        letter-spacing: 0.08em;
+      }
+
+      .gallery-caption.active {
+        display: block;
+      }
+
+      .community-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+        gap: 0.6rem;
+        margin: 1.25rem 0;
+      }
+
+      .community-card {
+        min-height: 80px;
+        max-width: 180px;
+        padding: 0.75rem;
+        border-radius: 10px;
+        background: #edf6f7;
+        border-top: 4px solid #0f4c5c;
+        box-shadow: 0 6px 18px rgba(15, 76, 92, 0.12);
+      }
+
+      .community-card h3 {
+        margin: 0 0 0.25rem;
+        color: #0f4c5c;
+      }
+
+      .community-card p {
+        margin: 0;
+        font-weight: bold;
+      }
+
+      .community-card button {
+        margin-top: 0.4rem;
+        border: none;
+        border-radius: 6px;
+        padding: 0.25rem 0.5rem;
+        background: #dce8ea;
+        color: #0f4c5c;
+        cursor: pointer;
+      }
+
+      .member-form {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.75rem;
+        max-width: 650px;
+        margin-top: 1.5rem;
+        padding: 1.25rem;
+        border-radius: 10px;
+        background: #f4f7f8;
+      }
+
+      .member-form label {
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+        font-weight: bold;
+      }
+
+      .member-form input,
+      .member-form select {
+        padding: 0.7rem;
+        border: 1px solid #a9bbc0;
+        border-radius: 6px;
+        font: inherit;
+      }
+
+      .member-form button {
+        grid-column: 1 / -1;
+        justify-self: start;
+        border: none;
+        border-radius: 6px;
+        padding: 0.7rem 1.1rem;
+        background: #0f4c5c;
+        color: white;
+        font-weight: bold;
+        cursor: pointer;
+      }
+
+      .contact-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 1rem;
+        margin: 1.25rem 0;
+      }
+
+      .contact-card {
+        padding: 1.25rem;
+        border-radius: 10px;
+        background: #edf6f7;
+        border-top: 4px solid #0f4c5c;
+      }
+
+      .contact-card h3 {
+        margin: 0 0 0.25rem;
+        color: #0f4c5c;
+      }
+
+      .contact-card p,
+      .contact-card a {
+        margin: 0;
+        color: #1f2933;
+        font-weight: bold;
+        overflow-wrap: anywhere;
+      }
+
+      .contact-form {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.75rem;
+        max-width: 650px;
+        margin-top: 1.5rem;
+        padding: 1.25rem;
+        border-radius: 10px;
+        background: #f4f7f8;
+      }
+
+      .contact-form label {
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+        font-weight: bold;
+      }
+
+      .contact-form input {
+        padding: 0.7rem;
+        border: 1px solid #a9bbc0;
+        border-radius: 6px;
+        font: inherit;
+      }
+
+      .contact-form button {
+        grid-column: 1 / -1;
+        justify-self: start;
+        border: none;
+        border-radius: 6px;
+        padding: 0.7rem 1.1rem;
+        background: #0f4c5c;
+        color: white;
+        font-weight: bold;
+        cursor: pointer;
+      }
+
+      section {
+        margin-bottom: 2rem;
+      }
+
+      h1,
+      h2 {
+        color: #0f4c5c;
+      }
+
+      h1 {
+        margin: 0 0 1rem;
+        font-size: clamp(2.5rem, 5vw, 4.5rem);
+        line-height: 1.05;
+        letter-spacing: 0.02em;
+        text-shadow: 0 3px 12px rgba(15, 76, 92, 0.12);
+      }
+
+      #home p {
+        max-width: 520px;
+        font-size: 1.25rem;
+        font-weight: 600;
+      }
+
+      .holiday-ad {
+        margin: 1.25rem 0 0;
+        padding: 1rem 1.25rem;
+        border-radius: 10px;
+        background: #0f4c5c;
+        color: white;
+        font-size: clamp(1.25rem, 3vw, 2rem);
+        font-weight: bold;
+        text-align: center;
+        box-shadow: 0 8px 20px rgba(15, 76, 92, 0.18);
+      }
+
+      @media (max-width: 700px) {
+        header {
+          position: static;
+          width: auto;
+          height: auto;
+        }
+
+        nav {
+          flex-direction: row;
+          justify-content: center;
+          margin-top: 0;
+        }
+
+        nav a {
+          border-left: none;
+          border-bottom: 3px solid transparent;
+        }
+
+        nav a:hover,
+        nav a.active {
+          border-left-color: transparent;
+          border-bottom-color: #ffffff;
+        }
+
+        main {
+          margin-left: 0;
+        }
+
+        #home {
+          min-height: auto;
+        }
+
+        .home-image {
+          height: 260px;
+        }
+
+        .member-form {
+          grid-template-columns: 1fr;
+        }
+
+        .contact-form {
+          grid-template-columns: 1fr;
+        }
+
+        h1 {
+          font-size: 2.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#members">Community</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="home">
+        <div>
+          <h1>UNUR ILONGOH ASSOCIATION</h1>
+          <p>WELCOME TO THE UNUR ILONGOH ASSOCIATION.</p>
+          <p class="holiday-ad">
+            MERRY CHRISTMAS MO HAPPY NEW YEAR 2027 OVON FAMILY!
+          </p>
+        </div>
+        <div class="home-gallery" aria-label="UNUR ILONGOH image gallery">
+          <img
+            class="home-image active"
+            src="UNUR PIC/pic1  (14).jpeg"
+            alt="UNUR ILONGOH landscape 14"
+          />
+          <img
+            class="home-image"
+            src="UNUR PIC/pic1  (1).jpeg"
+            alt="UNUR ILONGOH landscape 1"
+          />
+          <img
+            class="home-image"
+            src="UNUR PIC/pic1  (2).jpeg"
+            alt="UNUR ILONGOH landscape 2"
+          />
+          <img
+            class="home-image"
+            src="UNUR PIC/pic1  (3).jpeg"
+            alt="UNUR ILONGOH landscape 3"
+          />
+          <img
+            class="home-image"
+            src="UNUR PIC/pic1  (4).jpeg"
+            alt="UNUR ILONGOH landscape 4"
+          />
+          <img
+            class="home-image"
+            src="UNUR PIC/pic1  (5).jpeg"
+            alt="UNUR ILONGOH landscape 5"
+          />
+          <img
+            class="home-image"
+            src="UNUR PIC/pic1  (6).jpeg"
+            alt="UNUR ILONGOH landscape 6"
+          />
+          <img
+            class="home-image"
+            src="UNUR PIC/pic1  (7).jpeg"
+            alt="UNUR ILONGOH landscape 7"
+          />
+          <img
+            class="home-image"
+            src="UNUR PIC/pic1  (8).jpeg"
+            alt="UNUR ILONGOH landscape 8"
+          />
+          <img
+            class="home-image"
+            src="UNUR PIC/pic1  (9).jpeg"
+            alt="UNUR ILONGOH landscape 9"
+          />
+          <img
+            class="home-image"
+            src="UNUR PIC/pic1  (10).jpeg"
+            alt="UNUR ILONGOH landscape 10"
+          />
+          <img
+            class="home-image"
+            src="UNUR PIC/pic1  (11).jpeg"
+            alt="UNUR ILONGOH landscape 11"
+          />
+          <img
+            class="home-image"
+            src="UNUR PIC/pic1  (12).jpeg"
+            alt="UNUR ILONGOH landscape 12"
+          />
+          <img
+            class="home-image"
+            src="UNUR PIC/pic1  (13).jpeg"
+            alt="UNUR ILONGOH landscape 13"
+          />
+          <img
+            class="home-image"
+            src="UNUR PIC/pic1  (15).jpeg"
+            alt="UNUR ILONGOH landscape 15"
+          />
+          <img
+            class="home-image"
+            src="UNUR PIC/pic1  (16).jpeg"
+            alt="UNUR ILONGOH landscape 16"
+          />
+          <button
+            class="gallery-button prev"
+            type="button"
+            aria-label="Previous image"
+          >
+            &#10094;
+          </button>
+          <button
+            class="gallery-button next"
+            type="button"
+            aria-label="Next image"
+          >
+            &#10095;
+          </button>
+          <span class="gallery-caption">ANTIOCH</span>
+          <span class="gallery-count" aria-live="polite">1 / 16</span>
+        </div>
+      </section>
+
+      <section id="about">
+        <h2>About Us</h2>
+        <p>
+          The <strong>UNUR ILONGOH ASSOCIATION</strong> is one of the
+          associations that serves the people of Erromango Island in Vanuatu.
+          Its purpose is to support its people and help bring their community
+          together.
+        </p>
+        <h3>Who We Are</h3>
+        <p>
+          The UNUR ILONGOH ASSOCIATION is a grassroots community organization
+          dedicated to empowering families, youth, and elders through collective
+          action and shared stewardship.
+        </p>
+        <h3>Our Mission</h3>
+        <p>
+          To promote community well-being, protect our natural environment, and
+          foster self-reliance while honoring the traditions and values of our
+          people.
+        </p>
+        <h3>Core Values</h3>
+        <p>
+          Unity, transparency, respect for custom and land, and inclusive
+          participation.
+        </p>
+      </section>
+
+      <section id="members">
+        <h2>Community Members</h2>
+        <p>Association leaders and elected community representatives.</p>
+        <div class="community-grid" id="communityGrid"></div>
+
+        <form class="member-form" id="memberForm">
+          <label>
+            Member Name
+            <input type="text" id="memberName" required />
+          </label>
+          <label>
+            Position
+            <select id="memberRole" required>
+              <option value="">Select a position</option>
+              <option>Chairperson</option>
+              <option>Vice Chairperson</option>
+              <option>Secretary</option>
+              <option>Treasurer</option>
+              <option>Committee Member</option>
+              <option>Youth Representative</option>
+              <option>Elder Representative</option>
+            </select>
+          </label>
+          <button type="submit">Add or Update Member</button>
+        </form>
+      </section>
+
+      <section id="contact">
+        <h2>Contact</h2>
+        <p>
+          For more information about the UNUR ILONGOH ASSOCIATION, please
+          contact the association through your local community representative.
+        </p>
+        <div class="contact-grid">
+          <article class="contact-card">
+            <h3>Email</h3>
+            <p id="contactEmail">Email address will be added here</p>
+          </article>
+          <article class="contact-card">
+            <h3>Phone</h3>
+            <p id="contactPhone">Phone number will be added here</p>
+          </article>
+          <article class="contact-card">
+            <h3>Location</h3>
+            <p>Erromango Island, Vanuatu</p>
+          </article>
+          <article class="contact-card">
+            <h3>Social Media</h3>
+            <p id="contactSocial">Social media link will be added here</p>
+          </article>
+        </div>
+
+        <form class="contact-form" id="contactForm">
+          <label>
+            Email Address
+            <input
+              type="email"
+              id="contactEmailInput"
+              placeholder="Enter email address"
+            />
+          </label>
+          <label>
+            Phone Number
+            <input
+              type="tel"
+              id="contactPhoneInput"
+              placeholder="Enter phone number"
+            />
+          </label>
+          <label>
+            Social Media Link
+            <input
+              type="url"
+              id="contactSocialInput"
+              placeholder="Enter Facebook or website link"
+            />
+          </label>
+          <button type="submit">Save Contact Details</button>
+        </form>
+      </section>
+    </main>
+
+    <script>
+      const galleryImages = document.querySelectorAll(
+        ".home-gallery .home-image",
+      );
+      const previousButton = document.querySelector(".gallery-button.prev");
+      const nextButton = document.querySelector(".gallery-button.next");
+      const galleryCount = document.querySelector(".gallery-count");
+      const galleryCaption = document.querySelector(".gallery-caption");
+      const galleryLabels = {
+        12: "NUR ORONG",
+      };
+      let currentImage = 0;
+
+      function showGalleryImage(index) {
+        currentImage = (index + galleryImages.length) % galleryImages.length;
+        galleryImages.forEach((image, imageIndex) => {
+          image.classList.toggle("active", imageIndex === currentImage);
+        });
+        const label = galleryLabels[currentImage];
+        galleryCaption.textContent = label || "";
+        galleryCaption.classList.toggle("active", Boolean(label));
+        galleryCount.textContent =
+          currentImage + 1 + " / " + galleryImages.length;
+      }
+
+      previousButton.addEventListener("click", () => {
+        showGalleryImage(currentImage - 1);
+      });
+
+      nextButton.addEventListener("click", () => {
+        showGalleryImage(currentImage + 1);
+      });
+
+      const communityGrid = document.getElementById("communityGrid");
+      const memberForm = document.getElementById("memberForm");
+      const memberName = document.getElementById("memberName");
+      const memberRole = document.getElementById("memberRole");
+      const storageKey = "unurIlongohCommunityMembers";
+
+      function getCommunityMembers() {
+        try {
+          return JSON.parse(localStorage.getItem(storageKey)) || [];
+        } catch {
+          return [];
+        }
+      }
+
+      function saveCommunityMembers(members) {
+        localStorage.setItem(storageKey, JSON.stringify(members));
+      }
+
+      function renderCommunityMembers() {
+        const members = getCommunityMembers();
+        communityGrid.replaceChildren();
+
+        if (members.length === 0) {
+          const emptyMessage = document.createElement("p");
+          emptyMessage.textContent = "No elected members added yet.";
+          communityGrid.appendChild(emptyMessage);
+          return;
+        }
+
+        members.forEach((member) => {
+          const card = document.createElement("article");
+          card.className = "community-card";
+
+          const role = document.createElement("h3");
+          role.textContent = member.role;
+
+          const name = document.createElement("p");
+          name.textContent = member.name;
+
+          const removeButton = document.createElement("button");
+          removeButton.type = "button";
+          removeButton.textContent = "Remove";
+          removeButton.addEventListener("click", () => {
+            saveCommunityMembers(
+              getCommunityMembers().filter((item) => item.role !== member.role),
+            );
+            renderCommunityMembers();
+          });
+
+          card.append(role, name, removeButton);
+          communityGrid.appendChild(card);
+        });
+      }
+
+      memberForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const name = memberName.value.trim();
+        const role = memberRole.value;
+        if (!name || !role) return;
+
+        const members = getCommunityMembers();
+        const otherMembers = members.filter((item) => item.role !== role);
+        saveCommunityMembers([{ name, role }, ...otherMembers]);
+        memberForm.reset();
+        renderCommunityMembers();
+        document
+          .getElementById("members")
+          .scrollIntoView({ behavior: "smooth" });
+      });
+
+      renderCommunityMembers();
+
+      const contactForm = document.getElementById("contactForm");
+      const contactEmailInput = document.getElementById("contactEmailInput");
+      const contactPhoneInput = document.getElementById("contactPhoneInput");
+      const contactSocialInput = document.getElementById("contactSocialInput");
+      const contactEmail = document.getElementById("contactEmail");
+      const contactPhone = document.getElementById("contactPhone");
+      const contactSocial = document.getElementById("contactSocial");
+      const contactStorageKey = "unurIlongohContactDetails";
+
+      function loadContactDetails() {
+        let details = {};
+        try {
+          details = JSON.parse(localStorage.getItem(contactStorageKey)) || {};
+        } catch {
+          details = {};
+        }
+
+        contactEmail.textContent =
+          details.email || "Email address will be added here";
+        contactPhone.textContent =
+          details.phone || "Phone number will be added here";
+
+        if (details.social) {
+          contactSocial.replaceChildren();
+          const socialLink = document.createElement("a");
+          socialLink.href = details.social;
+          socialLink.target = "_blank";
+          socialLink.rel = "noopener";
+          socialLink.textContent = details.social;
+          contactSocial.appendChild(socialLink);
+        } else {
+          contactSocial.textContent = "Social media link will be added here";
+        }
+
+        contactEmailInput.value = details.email || "";
+        contactPhoneInput.value = details.phone || "";
+        contactSocialInput.value = details.social || "";
+      }
+
+      contactForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        localStorage.setItem(
+          contactStorageKey,
+          JSON.stringify({
+            email: contactEmailInput.value.trim(),
+            phone: contactPhoneInput.value.trim(),
+            social: contactSocialInput.value.trim(),
+          }),
+        );
+        loadContactDetails();
+      });
+
+      loadContactDetails();
+
+      const navigationLinks = document.querySelectorAll("nav a");
+      const sections = document.querySelectorAll("main section");
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              navigationLinks.forEach((link) => {
+                link.classList.toggle(
+                  "active",
+                  link.getAttribute("href") === "#" + entry.target.id,
+                );
+              });
+            }
+          });
+        },
+        { rootMargin: "-20% 0px -60% 0px" },
+      );
+
+      sections.forEach((section) => observer.observe(section));
+    </script>
+  </body>
+</html>
